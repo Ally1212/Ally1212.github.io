@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>文页 InkDesk — 方案 C1（主推）：纸白底 × 饱满斜切黑金钢笔尖</title>
+  <defs>
+    <!-- Exact macOS continuous-curvature squircle (824×824 centered at 512,512) -->
+    <path id="squircle" d="M 924.00 512.00 L 924.00 640.59 C 924.00 722.19 924.00 763.00 910.11 806.92 C 892.66 854.88 854.88 892.66 806.92 910.11 C 763.00 924.00 722.19 924.00 640.59 924.00 L 383.41 924.00 C 301.81 924.00 261.00 924.00 217.08 910.11 C 169.12 892.66 131.34 854.88 113.89 806.92 C 100.00 763.00 100.00 722.19 100.00 640.59 L 100.00 383.41 C 100.00 301.81 100.00 261.00 113.89 217.08 C 131.34 169.12 169.12 131.34 217.08 113.89 C 261.00 100.00 301.81 100.00 383.41 100.00 L 640.59 100.00 C 722.19 100.00 763.00 100.00 806.92 113.89 C 854.88 131.34 892.66 169.12 910.11 217.08 C 924.00 261.00 924.00 301.81 924.00 383.41 Z"/>
+
+    <clipPath id="clip-squircle">
+      <use href="#squircle"/>
+    </clipPath>
+
+    <!-- Local nib outer silhouette for crisp slit clipping (zero overhang at tip) -->
+    <path id="nib-outer" d="M 0 -354 C 4 -354 8 -351 11 -344 C 48 -236 142 -130 226 -54 C 242 -40 245 -18 236 4 L 169 184 L -169 184 L -236 4 C -245 -18 -242 -40 -226 -54 C -142 -130 -48 -236 -11 -344 C -8 -351 -4 -354 0 -354 Z"/>
+    <clipPath id="clip-nib">
+      <use href="#nib-outer"/>
+    </clipPath>
+
+    <!-- Warm cotton paper-white studio squircle base -->
+    <linearGradient id="paper-base" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#FDFCFA"/>
+      <stop offset="48%" stop-color="#F5F4F0"/>
+      <stop offset="100%" stop-color="#E4E1DA"/>
+    </linearGradient>
+
+    <radialGradient id="top-sheen" cx="0.32" cy="0.12" r="0.68">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="ink-halo" cx="0.24" cy="0.22" r="0.34">
+      <stop offset="0%" stop-color="#191918" stop-opacity="0.06"/>
+      <stop offset="55%" stop-color="#191918" stop-opacity="0.018"/>
+      <stop offset="100%" stop-color="#191918" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="rim-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7D786E" stop-opacity="0.20"/>
+    </linearGradient>
+
+    <linearGradient id="rim-outer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D1C19" stop-opacity="0.11"/>
+      <stop offset="60%" stop-color="#1D1C19" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#151412" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- Neutral-cool obsidian sculptural nib facets (clean zero-banding gradients) -->
+    <linearGradient id="nib-left" x1="0" y1="0" x2="1" y2="0.82">
+      <stop offset="0%" stop-color="#4A4A4C"/>
+      <stop offset="45%" stop-color="#2D2D2F"/>
+      <stop offset="100%" stop-color="#1A1A1C"/>
+    </linearGradient>
+
+    <linearGradient id="nib-right" x1="0" y1="0" x2="1" y2="0.88">
+      <stop offset="0%" stop-color="#252527"/>
+      <stop offset="55%" stop-color="#141416"/>
+      <stop offset="100%" stop-color="#0B0B0C"/>
+    </linearGradient>
+
+    <!-- Restrained brushed champagne-gold collar ring -->
+    <linearGradient id="gold-band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A8259"/>
+      <stop offset="28%" stop-color="#EBD8B6"/>
+      <stop offset="44%" stop-color="#F8EEDC"/>
+      <stop offset="68%" stop-color="#BC9F6F"/>
+      <stop offset="100%" stop-color="#705A39"/>
+    </linearGradient>
+
+    <linearGradient id="gold-trim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A724B" stop-opacity="0.65"/>
+      <stop offset="40%" stop-color="#F7EBD5" stop-opacity="0.96"/>
+      <stop offset="76%" stop-color="#AF9365" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#5E4B2F" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <!-- Matte charcoal-obsidian grip section / barrel extending past lower-right corner -->
+    <linearGradient id="barrel-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2C2C2E"/>
+      <stop offset="22%" stop-color="#47474A"/>
+      <stop offset="36%" stop-color="#2B2B2D"/>
+      <stop offset="68%" stop-color="#161618"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </linearGradient>
+
+    <!-- Clean warm paper fill inside breather hole & capillary slit -->
+    <linearGradient id="slit-paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8F7F3"/>
+      <stop offset="100%" stop-color="#EAE8E2"/>
+    </linearGradient>
+
+    <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="11" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+      <feComponentTransfer in="g">
+        <feFuncA type="linear" slope="0.018"/>
+      </feComponentTransfer>
+    </filter>
+
+    <filter id="icon-shadow" x="-15%" y="-15%" width="130%" height="134%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blurA"/>
+      <feOffset in="blurA" dx="0" dy="14" result="offA"/>
+      <feFlood flood-color="#141311" flood-opacity="0.18" result="colA"/>
+      <feComposite in="colA" in2="offA" operator="in" result="shA"/>
+
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="blurB"/>
+      <feOffset in="blurB" dx="0" dy="3" result="offB"/>
+      <feFlood flood-color="#141311" flood-opacity="0.11" result="colB"/>
+      <feComposite in="colB" in2="offB" operator="in" result="shB"/>
+
+      <feMerge>
+        <feMergeNode in="shA"/>
+        <feMergeNode in="shB"/>
+      </feMerge>
+    </filter>
+
+    <filter id="pen-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="20" result="p1"/>
+      <feOffset in="p1" dx="10" dy="22" result="po1"/>
+      <feFlood flood-color="#151412" flood-opacity="0.22" result="pc1"/>
+      <feComposite in="pc1" in2="po1" operator="in" result="ps1"/>
+
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="p2"/>
+      <feOffset in="p2" dx="3" dy="8" result="po2"/>
+      <feFlood flood-color="#151412" flood-opacity="0.14" result="pc2"/>
+      <feComposite in="pc2" in2="po2" operator="in" result="ps2"/>
+
+      <feMerge>
+        <feMergeNode in="ps1"/>
+        <feMergeNode in="ps2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="tip-dot-shadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="d1"/>
+      <feOffset in="d1" dx="1" dy="2" result="do1"/>
+      <feFlood flood-color="#111113" flood-opacity="0.18" result="dc1"/>
+      <feComposite in="dc1" in2="do1" operator="in" result="ds1"/>
+      <feMerge>
+        <feMergeNode in="ds1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. Grounded macOS outer drop shadow -->
+  <use href="#squircle" fill="#000000" filter="url(#icon-shadow)"/>
+
+  <!-- 2. Paper-white squircle body & hero oversized fountain pen -->
+  <g clip-path="url(#clip-squircle)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#paper-base)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#top-sheen)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#ink-halo)"/>
+    <rect x="100" y="100" width="824" height="824" filter="url(#paper-grain)"/>
+
+    <!-- Hero oversized diagonal fountain pen nib (rotated -42°, sweeping toward upper-left) -->
+    <g filter="url(#pen-shadow)">
+      <g transform="translate(514, 520) scale(1.10) rotate(-42)">
+        <!-- Poised ink drop aligned strictly along pen's axis right off the nib tip -->
+        <circle cx="0" cy="-406" r="16" fill="#171719" filter="url(#tip-dot-shadow)"/>
+
+        <!-- Seamless clipped nib blade (zero center AA seam, razor-clean tip) -->
+        <g clip-path="url(#clip-nib)">
+          <!-- Solid right-half base fill extending under center line to eliminate seam -->
+          <rect x="-260" y="-360" width="520" height="550" fill="url(#nib-right)"/>
+          <!-- Lit left blade facet overlapping by 0.6px past axis for seamless crease -->
+          <rect x="-260" y="-360" width="260.6" height="550" fill="url(#nib-left)"/>
+
+          <!-- Subtle sculptural inner bevel along outer shoulders -->
+          <path d="M -21 -328 C -56 -226 -142 -122 -215 -54 C -226 -44 -229 -26 -222 -10 L -162 154" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.22" stroke-linecap="round"/>
+          <path d="M 21 -328 C 56 -226 142 -122 215 -54 C 226 -44 229 -26 222 -10 L 162 154" fill="none" stroke="#000000" stroke-width="2" stroke-opacity="0.32" stroke-linecap="round"/>
+
+          <!-- Crisp tapered negative-space capillary slit + generous breather hole -->
+          <path d="M -4 -356 L 4 -356 L 11.5 -114 L -11.5 -114 Z" fill="url(#slit-paper)"/>
+          <circle cx="0" cy="-87" r="49" fill="url(#slit-paper)"/>
+          <!-- Fine specular highlight along left slit bevel -->
+          <line x1="-6.8" y1="-336" x2="-13" y2="-132" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round"/>
+          <!-- Inner edge rim inside breather hole for realistic stamped depth -->
+          <circle cx="0" cy="-87" r="49" fill="none" stroke="#18181A" stroke-width="2" stroke-opacity="0.16"/>
+          <path d="M -36 -54 A 49 49 0 0 0 38 -118" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-opacity="0.34"/>
+        </g>
+
+        <!-- Restrained brushed champagne-gold collar ring -->
+        <rect x="-175" y="182" width="350" height="32" rx="6" fill="url(#gold-band)"/>
+        <rect x="-175" y="182" width="350" height="4" rx="2" fill="url(#gold-trim)"/>
+        <rect x="-175" y="210" width="350" height="4" rx="2" fill="#463822" fill-opacity="0.44"/>
+
+        <!-- Sleek obsidian grip section / barrel flowing seamlessly past lower-right squircle edge -->
+        <path d="M -184 214 L 184 214 C 190 214 194 219 194 225 L 190 540 L -190 540 L -194 225 C -194 219 -190 214 -184 214 Z" fill="url(#barrel-grad)"/>
+        <line x1="-172" y1="226" x2="172" y2="226" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.20" stroke-linecap="round"/>
+        <path d="M -112 218 L -110 536" stroke="#FFFFFF" stroke-width="18" stroke-opacity="0.06"/>
+        <path d="M -118 218 L -116 536" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.13"/>
+      </g>
+    </g>
+
+    <!-- Soft inner hardware bevel rim over the squircle -->
+    <use href="#squircle" fill="none" stroke="url(#rim-inner)" stroke-width="5.5"/>
+  </g>
+  <use href="#squircle" fill="none" stroke="url(#rim-outer)" stroke-width="2.2"/>
+</svg>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="description" content="NoteAt 是原生 macOS Markdown 笔记应用。用灵感岛随手记，在写作窗继续，正文保存在你选择的文件夹。">
+  <link rel="canonical" href="https://ally1212.github.io/InkDesk/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="NoteAt">
+  <meta property="og:url" content="https://ally1212.github.io/InkDesk/">
+  <meta property="og:title" content="NoteAt｜原生 macOS Markdown 笔记">
+  <meta property="og:description" content="用灵感岛随手记，在写作窗继续，正文保存在你选择的文件夹。">
+  <meta property="og:image" content="https://ally1212.github.io/InkDesk/assets/noteat-c1.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="NoteAt 的纸白底黑金钢笔图标">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="NoteAt｜原生 macOS Markdown 笔记">
+  <meta name="twitter:description" content="用灵感岛随手记，在写作窗继续，正文保存在你选择的文件夹。">
+  <meta name="twitter:image" content="https://ally1212.github.io/InkDesk/assets/noteat-c1.png">
+  <meta name="twitter:image:alt" content="NoteAt 的纸白底黑金钢笔图标">
+  <title>NoteAt｜原生 macOS Markdown 笔记</title>
+  <link rel="icon" href="assets/noteat-c1.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand" href="#top" aria-label="NoteAt 首页">
+        <img class="app-icon" src="assets/noteat-c1.svg" alt="" width="42" height="42">NoteAt
+      </a>
+      <nav class="head-nav" aria-label="主导航">
+        <a href="#writing">写作与灵感</a>
+        <a href="#reading">阅读</a>
+        <a href="#share">分享</a>
+        <a class="nav-get" href="#get">获取 NoteAt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">原生 macOS · Markdown 笔记</p>
+          <h1 id="hero-title">
+            <span class="headline-line">把想法，</span><span class="headline-line headline-accent">写成一页。</span>
+          </h1>
+          <p class="hero-lead">一条闪念，一篇长文。用灵感岛记下开头，在写作窗里继续，正文留在你选择的文件夹。</p>
+          <div class="actions">
+            <a class="primary-link" href="#get">获取 NoteAt <span aria-hidden="true">↓</span></a>
+            <a class="plain-link" href="#demo">体验写作流程 <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="paper-stage" aria-hidden="true">
+            <div class="window">
+              <div class="window-bar">
+                <span class="traffic"><i></i><i></i><i></i></span>
+                <span>NoteAt</span>
+              </div>
+              <div class="workspace">
+                <div class="workspace-side">
+                  <p class="mock-search"><span>⌕</span>搜索</p>
+                  <p class="workspace-tabs"><strong>文档</strong><span>灵感</span></p>
+                  <p class="side-label">手记</p>
+                  <ul class="mock-files">
+                    <li class="selected">沿河手记</li>
+                    <li>十一月散步</li>
+                    <li>写作备忘</li>
+                  </ul>
+                </div>
+                <div class="note-sheet">
+                  <p class="note-meta">手记 / 散步</p>
+                  <p class="note-title">沿河手记</p>
+                  <div class="note-copy">
+                    <p>傍晚绕过河湾，几扇窗先亮起来。沿岸的风到了桥下，声音轻了许多。</p>
+                    <blockquote>写下眼前这一句，余下的明天再写。</blockquote>
+                    <ul>
+                      <li>记下路灯亮起的时刻</li>
+                      <li>从长椅上的一片叶子写起</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            <span>写作工作区</span>
+            <span>示例笔记 · 整理侧栏与 Markdown 正文</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feature" id="writing">
+      <div class="shell feature-spread">
+        <div class="feature-intro">
+          <div>
+            <p class="eyebrow">写作与灵感</p>
+            <h2 class="section-title" id="writing-title">先记一句。<br>再写一页。</h2>
+          </div>
+          <div class="feature-body">
+            <p>在灵感岛按回车，闪念归入当天的 Markdown。长文在排版里直接写，用分组、模板和大纲理清思路。</p>
+          </div>
+        </div>
+
+        <div class="scene" id="demo">
+          <form class="capture-island" id="capture" autocomplete="off" novalidate>
+            <label class="capture-label" id="capture-title" for="island-idea"><span class="island-star" aria-hidden="true">✦</span>灵感岛演示</label>
+            <div class="capture-fields">
+              <input id="island-idea" type="text" value="沿河那条长椅，适合写开头。" placeholder="写一句模拟灵感" maxlength="88" spellcheck="false" aria-describedby="capture-help demo-description" required>
+              <button type="submit" class="archive-button" id="archive-idea" disabled>归档 <span aria-hidden="true">↵</span></button>
+            </div>
+            <p class="sr-only" id="capture-help">输入示例灵感，按回车或选择归档。</p>
+            <p class="capture-privacy" id="demo-description">演示输入只在本页处理。</p>
+          </form>
+
+          <div class="window archive-window">
+            <div class="window-bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>NoteAt · 灵感</span>
+            </div>
+            <div class="archive-page">
+              <p class="note-meta">示例日期 · 11 月 18 日</p>
+              <h3 id="demo-title">当天的灵感</h3>
+              <ul class="archive-list" id="archive-list" role="list" tabindex="0" aria-labelledby="demo-title">
+                <li><time class="archive-time" datetime="18:42">18:42</time><span class="archive-text">把桥下的风声留到下一段。</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="demo-status" id="capture-status" role="status"></p>
+          <noscript><p class="demo-status">启用 JavaScript 后可操作示例。</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="reading">
+      <div class="shell feature-spread">
+        <div class="feature-intro">
+          <div>
+            <p class="eyebrow">Markdown 同窗阅读</p>
+            <h2 class="section-title">读完，回到<br>刚才那一页。</h2>
+          </div>
+          <div class="feature-body">
+            <p>从 Finder 用 NoteAt 打开 Markdown，文件会在同一个写作区只读显示。点「返回上篇」，接着写。</p>
+          </div>
+        </div>
+
+        <div class="scene">
+          <div class="window reading-window">
+            <div class="window-bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>NoteAt · 写作区</span>
+            </div>
+            <div class="reading-controls">
+              <p id="reading-state" role="status">库内笔记 · 可编辑</p>
+              <button class="inline-button" type="button" id="open-markdown" aria-controls="external-reading" disabled>打开示例 .md</button>
+              <button class="inline-button" type="button" id="return-to-draft" aria-controls="writing-draft" hidden disabled>← 返回上篇</button>
+            </div>
+            <div class="reading-page" id="writing-draft">
+              <p class="note-meta" id="draft-note">示例笔记 · 输入只在本页处理</p>
+              <h3 class="note-title">沿河手记</h3>
+              <label class="sr-only" for="draft-text">示例笔记正文</label>
+              <textarea id="draft-text" rows="3" maxlength="420" spellcheck="false" aria-describedby="draft-note" readonly>傍晚绕过河湾，几扇窗先亮起来。沿岸的风到了桥下，声音轻了许多。</textarea>
+            </div>
+            <article class="reading-page" id="external-reading" hidden>
+              <p class="note-meta">Finder 打开 · 只读</p>
+              <h3 class="note-title">散步采集清单.md</h3>
+              <div class="note-copy">
+                <p>天色尚亮时，从河湾走到石桥。</p>
+                <ul>
+                  <li>记下不同位置听见的水声</li>
+                  <li>找一扇比路灯更早亮起的窗</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature share-section" id="share">
+      <div class="shell feature-spread">
+        <div class="feature-intro">
+          <div>
+            <p class="eyebrow">只读分享</p>
+            <h2 class="section-title">递出此刻<br>这一页。</h2>
+          </div>
+          <div class="feature-body">
+            <p>把这篇笔记的标题和 Markdown 原文在本机压缩进只读链接。收件人看到生成时的快照，后续编辑留在原笔记。</p>
+            <ul class="share-boundary" role="list">
+              <li>链接未加密</li>
+              <li>持链接可读</li>
+              <li>发出后不可撤回</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="reader-window">
+          <div class="reader-address">
+            <span>NoteAt 阅读页</span>
+            <code>/InkDesk/read/</code>
+          </div>
+          <article class="reader-paper">
+            <p class="reader-meta">只读快照 · 示例</p>
+            <h3>沿河手记</h3>
+            <p class="snapshot-body" id="snapshot-body">傍晚绕过河湾，几扇窗先亮起来。沿岸的风到了桥下，声音轻了许多。</p>
+            <div class="snapshot-action">
+              <button type="button" id="capture-snapshot" aria-controls="snapshot-body" disabled>从示例笔记生成快照</button>
+              <p class="snapshot-status" id="snapshot-status" role="status"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="files">
+      <div class="shell feature-spread">
+        <div class="feature-intro">
+          <div>
+            <p class="eyebrow">本地文件与隐私</p>
+            <h2 class="section-title" id="files-title">文件放在哪，<br>由你决定。</h2>
+          </div>
+          <div class="feature-body">
+            <p>正文以 UTF-8 Markdown 保存在所选文件夹，Finder 里可查看，也可导出。选择 iCloud Drive 时，文件同步由 macOS 管理。</p>
+            <p class="settings-line"><strong>设置</strong>已恢复独立窗口。</p>
+          </div>
+        </div>
+
+        <div class="scene">
+          <div class="window file-window">
+            <div class="window-bar">
+              <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Finder · 示例笔记库</span>
+            </div>
+            <p class="file-path">所选文件夹 <span aria-hidden="true">›</span> <strong>Markdown</strong></p>
+            <ul class="file-rows">
+              <li><code>A5CF…9E83.md</code><span>笔记正文</span></li>
+              <li><code>灵感/2026-11-18.md</code><span>当天的闪念</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature get-section" id="get">
+      <div class="shell get-layout">
+        <div>
+          <div class="get-brand">
+            <img class="app-icon" src="assets/noteat-c1.svg" alt="" width="82" height="82" loading="lazy">
+            <span>NoteAt</span>
+          </div>
+          <h2 class="section-title" id="get-title">从一页开始。</h2>
+          <p class="get-support">目前仅面向已取得源码的用户，运行需要 macOS 14 或更高版本。</p>
+        </div>
+
+        <div class="get-card">
+          <h3>源码构建</h3>
+          <p>用 Xcode 和 XcodeGen 在 Mac 上构建。</p>
+          <details class="disclosure">
+            <summary>查看构建步骤</summary>
+            <ol class="build-steps">
+              <li>准备 Xcode、XcodeGen 和 NoteAt 源码。</li>
+              <li>在源码根目录运行命令。
+                <pre><code>xcodegen generate
+xcodebuild -project InkDesk.xcodeproj -scheme InkDesk -configuration Release \
+  -destination 'platform=macOS' -derivedDataPath build/Xcode.noindex build</code></pre>
+              </li>
+              <li>将 <code>build/Xcode.noindex/Build/Products/Release/NoteAt.app</code> 复制到「应用程序」。</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>NoteAt · © 2026 文页</p>
+      <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
