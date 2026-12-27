@@ -205,3 +205,167 @@
   for (const control of document.querySelectorAll("[data-demo-control]")) control.disabled = false;
   get("new").disabled = !get("pages").firstElementChild.hasAttribute("contenteditable");
 })();
+
+(() => {
+  const header = document.querySelector('.frame > header');
+  const hero = document.querySelector('.hero');
+  const writing = document.getElementById('writing');
+  const pages = writing?.querySelector('#pages');
+  if (!header || !hero || !pages || !window.matchMedia || !window.IntersectionObserver) return;
+
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  if (!motion.addEventListener) return;
+  const sections = [header, hero, writing];
+  const startClass = 'na-writing-start';
+  const pageClass = 'na-writing-page';
+  const observer = new window.IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !motion.matches) continue;
+      observer.unobserve(entry.target);
+      if (document.activeElement && entry.target.contains(document.activeElement)) continue;
+      entry.target.classList.add(startClass);
+      if (entry.target === writing) {
+        const completed = Array.from(pages.querySelectorAll('.task input')).find(input => input.checked);
+        completed?.classList.add('na-writing-mark');
+      }
+    }
+  });
+
+  function stop(section) {
+    observer.unobserve(section);
+    section.classList.remove(startClass);
+    if (section === writing) {
+      pages.classList.remove(pageClass);
+      pages.querySelector('.na-writing-mark')?.classList.remove('na-writing-mark');
+    }
+  }
+
+  function start() {
+    for (const section of sections) {
+      stop(section);
+      if (motion.matches) observer.observe(section);
+    }
+  }
+
+  for (const section of sections) {
+    const interrupt = () => stop(section);
+    section.addEventListener('pointerdown', interrupt, {passive:true});
+    section.addEventListener('focusin', interrupt);
+    section.addEventListener('input', interrupt);
+  }
+
+  if (window.MutationObserver) {
+    let title = pages.firstElementChild;
+    const documents = new window.MutationObserver(() => {
+      if (title === pages.firstElementChild) return;
+      title = pages.firstElementChild;
+      stop(writing);
+      if (!motion.matches || document.activeElement?.isContentEditable) return;
+      pages.classList.add(pageClass);
+    });
+    documents.observe(pages, {childList:true});
+  }
+
+  motion.addEventListener('change', start);
+  start();
+})();
+
+(() => {
+  "use strict";
+
+  const island = document.getElementById("island");
+  const capture = island?.querySelector("#capture");
+  const saved = island?.querySelector(".receipt #saved");
+  if (!capture || !saved || typeof matchMedia !== "function") return;
+
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const openingClass = "na-island-opening";
+  let receiptAnimation;
+
+  function settleOpening() {
+    capture.classList.remove(openingClass);
+  }
+
+  if (typeof IntersectionObserver === "function") {
+    const threshold = .15;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= threshold)) return;
+      observer.disconnect();
+      if (motion.matches && !capture.contains(document.activeElement)) capture.classList.add(openingClass);
+    }, { threshold });
+
+    observer.observe(capture);
+
+
+    capture.addEventListener("animationend", (event) => {
+      if (event.target === capture && event.animationName === "na-island-expand") settleOpening();
+    });
+    capture.addEventListener("pointerdown", settleOpening, { passive: true });
+    capture.addEventListener("focusin", settleOpening);
+  }
+
+  if (typeof MutationObserver === "function" && typeof saved.animate === "function") {
+    const receipt = new MutationObserver(() => {
+      receiptAnimation?.cancel();
+      if (!motion.matches || saved.hidden) return;
+
+      receiptAnimation = saved.animate([
+        { opacity: .72, transform: "translateY(3px)" },
+        { opacity: 1, transform: "none" },
+      ], { duration: 200, easing: "cubic-bezier(.22,1,.36,1)" });
+    });
+    receipt.observe(saved, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  }
+
+  motion.addEventListener?.("change", () => {
+    settleOpening();
+    receiptAnimation?.cancel();
+  });
+})();
+
+(() => {
+  "use strict";
+
+  if (typeof IntersectionObserver !== "function" || typeof matchMedia !== "function") return;
+
+  const preference = matchMedia("(prefers-reduced-motion: no-preference)");
+  const artworks = document.querySelectorAll("#files > .art, #icloud > .art");
+  if (!artworks.length) return;
+
+  const path = document.querySelector("#icloud > .art > svg > path[stroke-dasharray]");
+  if (path) {
+    const pulse = document.createElementNS(path.namespaceURI, "circle");
+    pulse.classList.add("na-files-transit");
+    pulse.setAttribute("r", "3.3");
+    pulse.setAttribute("opacity", "0");
+    pulse.setAttribute("pointer-events", "none");
+    pulse.setAttribute("aria-hidden", "true");
+    path.after(pulse);
+  }
+
+  const playingClass = "na-files-playing";
+  const visibleFraction = .45;
+  const pending = new Set(artworks);
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < visibleFraction || !pending.delete(entry.target)) continue;
+      observer.unobserve(entry.target);
+      if (!preference.matches) continue;
+      const artwork = entry.target;
+      artwork.classList.add(playingClass);
+      setTimeout(() => artwork.classList.remove(playingClass), 940);
+    }
+  }, { threshold: visibleFraction });
+
+  function updateMotion() {
+    observer.disconnect();
+    if (preference.matches) {
+      for (const artwork of pending) observer.observe(artwork);
+    } else {
+      for (const artwork of artworks) artwork.classList.remove(playingClass);
+    }
+  }
+
+  preference.addEventListener?.("change", updateMotion);
+  updateMotion();
+})();

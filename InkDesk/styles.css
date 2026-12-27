@@ -169,19 +169,246 @@ summary { padding:5px 0; font-weight:530 }
 @media(max-width:355px){.crumb .lights {display:none}.paper {padding:18px 14px}.brand {font-size:17px}.logo {width:29px}}
 @media(prefers-reduced-motion:no-preference) {
  html { scroll-behavior:smooth }
- .hero h1 { animation:appear .5s cubic-bezier(.2,.75,.2,1) }
- .hero p { animation:appear .55s .06s backwards cubic-bezier(.2,.75,.2,1) }
- .mac { animation:appear .64s .12s backwards cubic-bezier(.2,.75,.2,1) }
- .paper,.markdown,.receipt p { animation:appear .3s ease-out }
- .mac,.rail,.switch button,.doc { transition:background-color .22s,color .22s }
- .get,.small,.capture-row button { transition:transform .18s ease,background-color .18s }
- .get:active,.small:active,.capture-row button:active { transform:scale(.96) }
- .chev { transition:transform .25s }
- .island { transform-origin:top center; transition:scale .3s cubic-bezier(.2,.75,.2,1) }
- .island:focus-within { scale:1.018 }
- @keyframes appear { from { opacity:.25; transform:translateY(9px) } to { opacity:1; transform:none } }
+ .get:active,.small:active { transform:scale(.96) }
  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 80%) {
    .art:not(.island-demo) { animation:enter auto ease-out both; animation-timeline:view(); animation-range:entry 0% entry 78% }
    @keyframes enter { from { opacity:.66; transform:translateY(18px) } to { opacity:1; transform:none } }
  }
+}
+
+.frame > header, .hero, #writing {
+  --na-writing-ease: cubic-bezier(.22,1,.36,1);
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes na-writing-lift {
+    from { opacity: var(--na-writing-opacity,.65); transform: translateY(var(--na-writing-rise,8px)) }
+    to { opacity: 1; transform: none }
+  }
+
+  @keyframes na-writing-shelf {
+    from { opacity: .62; transform: translateX(-8px) }
+    to { opacity: 1; transform: none }
+  }
+
+  @keyframes na-writing-check {
+    from { clip-path: inset(0 100% 100% 0) }
+    34% { clip-path: inset(0 72% 0 0) }
+    to { clip-path: inset(0) }
+  }
+
+  .frame > header.na-writing-start .logo {
+    --na-writing-rise: 4px;
+    animation: na-writing-lift 480ms var(--na-writing-ease);
+  }
+
+  .hero.na-writing-start h1 span {
+    animation: na-writing-lift 480ms var(--na-writing-ease) backwards;
+  }
+
+  .hero.na-writing-start h1 span + span { animation-delay: 55ms }
+
+  .hero.na-writing-start p {
+    --na-writing-opacity: .5;
+    animation: na-writing-lift 490ms 110ms var(--na-writing-ease) backwards;
+  }
+
+  #writing.na-writing-start .mac {
+    --na-writing-rise: 21px;
+    --na-writing-opacity: .72;
+    animation: na-writing-lift 660ms 110ms var(--na-writing-ease) backwards;
+  }
+
+  #writing.na-writing-start .rail {
+    animation: na-writing-shelf 510ms 210ms var(--na-writing-ease) backwards;
+  }
+
+  #writing.na-writing-start .paper {
+    --na-writing-rise: 12px;
+    --na-writing-opacity: .62;
+    animation: na-writing-lift 560ms 285ms var(--na-writing-ease) backwards;
+  }
+
+  #writing .task input.na-writing-mark:checked::after {
+    animation: na-writing-check 220ms 690ms var(--na-writing-ease) backwards;
+  }
+
+  #writing .paper.na-writing-page, #writing .markdown:not([hidden]) {
+    --na-writing-rise: 4px;
+    --na-writing-opacity: .74;
+    animation: na-writing-lift 210ms var(--na-writing-ease);
+  }
+
+  #writing :is(.mac,.rail,.switch button,.doc,.titlebar,.foot,.search,.switch,.task input) {
+    transition: background-color 210ms var(--na-writing-ease), color 210ms var(--na-writing-ease), border-color 210ms var(--na-writing-ease);
+  }
+
+  #writing .small, .frame > header .get {
+    transition: transform 180ms var(--na-writing-ease), background-color 180ms var(--na-writing-ease);
+  }
+
+  #writing .chev { transition: transform 200ms var(--na-writing-ease) }
+
+  @media (max-width:540px) {
+    #writing.na-writing-start .mac { --na-writing-rise: 12px }
+    #writing.na-writing-start .paper { --na-writing-rise: 6px }
+    #writing.na-writing-start .rail { animation: none }
+  }
+}
+
+#island #capture .capture-row button:active:not(:disabled) {
+  background-color: #e6e6e9;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #island {
+    --na-island-ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  #island #capture.na-island-opening {
+    --na-island-surface: #0c0c0d;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #island #capture.na-island-opening::before,
+  #island #capture.na-island-opening::after {
+    pointer-events: none;
+    z-index: -1;
+    width: auto;
+  }
+
+  #island #capture.na-island-opening::before {
+    inset: 0;
+    height: auto;
+    background: var(--na-island-surface);
+    border-radius: inherit;
+    box-shadow: 0 15px 24px -13px #10101166;
+    transform-origin: top center;
+    animation: na-island-expand 620ms var(--na-island-ease) both;
+  }
+
+  #island #capture.na-island-opening::after {
+    inset: 0 -10px auto;
+    height: 10px;
+    background:
+      radial-gradient(circle at 0 100%, transparent 9.5px, var(--na-island-surface) 10px) left top / 10px 10px no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 9.5px, var(--na-island-surface) 10px) right top / 10px 10px no-repeat;
+    transform: none;
+    animation: na-island-wings 240ms var(--na-island-ease) 135ms both;
+  }
+
+  #island #capture.na-island-opening .capture-label {
+    animation: na-island-surface-in 300ms var(--na-island-ease) 100ms both;
+  }
+
+  #island #capture.na-island-opening .capture-row {
+    animation: na-island-surface-in 320ms var(--na-island-ease) 150ms both;
+  }
+
+  #island #capture .capture-row button {
+    transition: background-color 180ms var(--na-island-ease);
+  }
+
+  @keyframes na-island-expand {
+    from { transform: scale(.64, .32); }
+    65% { transform: scale(1.008, 1.018); }
+    to { transform: none; }
+  }
+
+  @keyframes na-island-wings {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes na-island-surface-in {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; }
+  }
+}
+
+#files > .art, #icloud > .art {
+  --na-files-ease: cubic-bezier(.22, 1, .36, 1);
+  animation: none;
+}
+
+#icloud > .art > svg > .na-files-transit {
+  fill: #377fbd;
+  stroke: #fff;
+  stroke-width: 1.4;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #files > .art.na-files-playing .file-paper::before {
+    transform-origin: top right;
+    animation: na-files-fold 560ms var(--na-files-ease);
+  }
+
+  #files > .art.na-files-playing .file-paper pre b {
+    --na-files-mark-delay: 120ms;
+    position: relative;
+    isolation: isolate;
+  }
+
+  #files > .art.na-files-playing .file-paper pre b:nth-of-type(2) { --na-files-mark-delay: 265ms; }
+  #files > .art.na-files-playing .file-paper pre b:nth-of-type(3) { --na-files-mark-delay: 410ms; }
+  #files > .art.na-files-playing .file-paper pre b:nth-of-type(4) { --na-files-mark-delay: 555ms; }
+
+  #files > .art.na-files-playing .file-paper pre b::before {
+    content: "";
+    position: absolute;
+    inset: -.1em -.2em;
+    z-index: -1;
+    border-radius: .2em;
+    background: #e5effa;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: left center;
+    animation: na-files-mark 220ms var(--na-files-ease) var(--na-files-mark-delay);
+  }
+
+  #icloud > .art.na-files-playing > svg > use[href="#file-set"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: na-files-echo 210ms var(--na-files-ease);
+  }
+
+  #icloud > .art.na-files-playing > svg > use[href="#file-set"]:last-of-type {
+    animation-delay: 675ms;
+  }
+
+  @supports (offset-path: path("M0 0H1")) and (offset-anchor: 0 0) {
+    #icloud > .art.na-files-playing > svg > .na-files-transit {
+      transform-box: view-box;
+      offset-path: path("M87 87V67Q87 47 107 47H349Q373 47 373 67V77");
+      offset-anchor: 0 0;
+      offset-rotate: 0deg;
+      animation: na-files-transfer 640ms var(--na-files-ease) 80ms;
+    }
+  }
+
+  @keyframes na-files-fold {
+    from { opacity: .55; transform: scale(.56); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes na-files-mark {
+    from { opacity: 0; transform: scaleX(.35); }
+    42% { opacity: 1; transform: scaleX(1); }
+    to { opacity: 0; transform: scaleX(1); }
+  }
+
+  @keyframes na-files-echo {
+    0%, 100% { transform: none; }
+    40% { transform: scale(1.09); }
+  }
+
+  @keyframes na-files-transfer {
+    from { offset-distance: 0%; opacity: 0; }
+    7%, 75% { opacity: 1; }
+    to { offset-distance: 100%; opacity: 0; }
+  }
 }
