@@ -26,8 +26,8 @@ header { gap:8px; padding:2px 0 }
 .logo { width:clamp(34px,4.1vw,44px); height:auto; margin-left:-4px }
 nav { gap:clamp(12px,2.8vw,34px); font-size:clamp(12px,1.45vw,14px); color:#525358 }
 nav a:hover,.footerline a:hover { text-decoration:underline; text-underline-offset:4px }
-nav .get { border-radius:24px; background:#18181a; color:white; padding:8px 17px; font-weight:510 }
-nav .get:hover { background:#38383a; text-decoration:none }
+nav .get,.closing .get { border-radius:24px; background:#18181a; color:white; padding:8px 17px; font-weight:510 }
+nav .get:hover,.closing .get:hover { background:#38383a; text-decoration:none }
 .hero { text-align:center; padding:clamp(44px,7.4vw,98px) 0 clamp(30px,5vw,62px) }
 h1 { font-size:clamp(31px,5.25vw,63px); font-weight:690; letter-spacing:-.048em; line-height:1.16; text-wrap:balance }
 h1 span { display:inline-block; max-width:100%; overflow-wrap:anywhere }
@@ -126,7 +126,9 @@ summary { padding:5px 0; font-weight:530 }
 .log blockquote { margin:.3em 0 }
 .closing { border-top:1px solid #ececef; padding-top:clamp(33px,5vw,64px); text-align:center }
 .closing h2 { font-size:clamp(21px,2.7vw,32px); letter-spacing:-.035em }
+.closing .get { display:inline-block; margin:4px 0 }
 .closing p { color:#62636a; font-size:14px; margin:9px auto; max-width:550px }
+.closing .install-help a { text-decoration:underline; text-underline-offset:4px }
 .closing details { max-width:680px; margin:auto; font-size:14px }
 .closing details p,.closing pre { text-align:left; font-size:13px }
 .closing pre { background:#f5f6f8; border-radius:9px; padding:16px }

@@ -34,7 +34,7 @@
   <div class="frame">
     <header>
       <a class="brand" href="#top" aria-label="NoteAt 首页"><img class="logo" src="assets/noteat-c1.svg" width="44" height="44" alt="">NoteAt</a>
-      <nav aria-label="主导航"><a class="navlink" href="#island">灵动岛</a><a class="navlink" href="#files">Markdown</a><a class="navlink" href="#icloud">iCloud</a><a class="get" href="#get">获取 NoteAt</a></nav>
+      <nav aria-label="主导航"><a class="navlink" href="#island">灵动岛</a><a class="navlink" href="#files">Markdown</a><a class="navlink" href="#icloud">iCloud</a><a class="get" href="https://github.com/Ally1212/Ally1212.github.io/releases/download/noteat-v1.0-preview.1/NoteAt-1.0-preview.1-universal.dmg">下载预览版</a></nav>
     </header>
     <main id="main" tabindex="-1">
       <div class="hero">
@@ -158,7 +158,10 @@
     </main>
     <footer class="closing" id="get">
       <h2>在 Mac 上使用 NoteAt</h2>
-      <p>适用于 macOS 14 及以上版本，目前仅支持从源码构建。</p>
+      <p>NoteAt 1.0 免费预览版（第 1 版） · macOS 14 或更高版本 · 支持 Apple 芯片和 Intel 处理器</p>
+      <a class="get" href="https://github.com/Ally1212/Ally1212.github.io/releases/download/noteat-v1.0-preview.1/NoteAt-1.0-preview.1-universal.dmg">下载 macOS 安装包</a>
+      <p>打开磁盘映像，将 NoteAt 拖入「应用程序」。</p>
+      <p class="install-help">此预览版使用临时签名（ad hoc），未获 Apple 公证。如果 macOS 阻止首次打开，并且你信任下载来源，可参阅 <a href="https://support.apple.com/zh-cn/102445">Apple 官方的「仍要打开」说明</a>，在「系统设置」的「隐私与安全性」中仅对此 App 确认。</p>
       <details><summary>查看构建方式</summary><p>已有源码的用户请准备 Xcode 与 XcodeGen，在项目根目录执行：</p>
         <pre>xcodegen generate
 xcodebuild -project InkDesk.xcodeproj -scheme InkDesk -configuration Release -destination 'platform=macOS' -derivedDataPath build/Xcode.noindex build</pre>
